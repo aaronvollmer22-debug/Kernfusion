@@ -1,0 +1,637 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wie leuchtet die Sonne? - Die Kernfusion einfach erklärt</title>
+    <!-- Tailwind CSS für modernes, responsives Design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome für Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse-sun {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.6)); }
+            50% { transform: scale(1.03); filter: drop-shadow(0 0 40px rgba(251, 191, 36, 0.9)); }
+        }
+        .animate-sun {
+            animation: pulse-sun 6s ease-in-out infinite;
+        }
+
+        /* Sanftes Grund-Zittern für die Protonen (Wärme-Bewegung) */
+        @keyframes shake-gentle {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-2px, 1px); }
+            40% { transform: translate(1px, -1px); }
+            60% { transform: translate(-1px, -2px); }
+            80% { transform: translate(2px, 2px); }
+        }
+        .shake-active {
+            animation: shake-gentle 0.4s infinite alternate;
+        }
+
+        /* Extremes Zittern bei großer Hitze */
+        @keyframes shake-extreme {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-6px, 4px) scale(1.1); }
+            30% { transform: translate(5px, -5px) scale(1.1); }
+            50% { transform: translate(-4px, -6px) scale(1.1); }
+            70% { transform: translate(6px, 5px) scale(1.1); }
+            90% { transform: translate(-5px, 2px) scale(1.1); }
+        }
+        .shake-hot {
+            animation: shake-extreme 0.1s infinite;
+        }
+
+        /* Energiewellen-Effekt nach der Fusion */
+        @keyframes energy-blast {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .blast-effect {
+            animation: energy-blast 1s ease-out forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black overflow-x-hidden">
+
+    <!-- Header / Branding -->
+    <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">☀️</span>
+                <span class="font-bold text-lg tracking-wider bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">MISSION: SONNE</span>
+            </div>
+            <span class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-1 rounded-full font-mono">Physik-Klasse</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container (Optimiert für Mobile Portrait-Ansicht) -->
+    <main class="flex-grow max-w-md w-full mx-auto px-4 py-6 flex flex-col justify-center gap-6">
+        
+        <!-- Welcome Screen (Step 0) -->
+        <div id="step-0" class="step-section space-y-6">
+            <div class="text-center space-y-4">
+                <div class="relative w-48 h-48 mx-auto flex items-center justify-center">
+                    <!-- Glühende Sonne -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-amber-600 to-yellow-400 rounded-full animate-sun"></div>
+                    <span class="text-6xl z-10">☀️</span>
+                </div>
+                <h1 class="text-3xl font-black text-white leading-tight">Warum leuchtet die Sonne eigentlich?</h1>
+                <p class="text-gray-400 text-base leading-relaxed">
+                    Spoiler: Sie brennt nicht wie ein Lagerfeuer! Auf der Sonne passiert etwas viel Cooleres. Lass uns das Geheimnis in <strong class="text-amber-400">4 einfachen Schritten</strong> lüften.
+                </p>
+            </div>
+
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
+                <h2 class="font-semibold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info"></i> Was dich erwartet:
+                </h2>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-500 mt-1">✔</span>
+                        <span>Keine langweiligen Zahlen, sondern echte Teilchen-Physik.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-500 mt-1">✔</span>
+                        <span>Ein interaktiver Fusions-Simulator zum Selbermachen!</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-500 mt-1">✔</span>
+                        <span>Verständlich erklärt – ohne Vorwissen.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <button onclick="goToStep(1)" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-gray-950 font-bold py-4 px-6 rounded-xl shadow-lg shadow-orange-500/20 active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-lg">
+                Starten <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Step 1: Woher kommt die Hitze? (Gravitation & Bewegung) -->
+        <div id="step-1" class="step-section hidden space-y-6">
+            <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Schritt 1 von 4</span>
+                    <span class="text-xs text-gray-500">Das Geheimnis der Hitze</span>
+                </div>
+                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div class="bg-amber-500 h-full w-1/4"></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white">Warum ist die Sonne so heiß?</h2>
+                <p class="text-gray-300 text-sm">
+                    Die Sonne ist gigantisch schwer. Ihre eigene <strong class="text-amber-400">Schwerkraft (Gravitation)</strong> zieht alles extrem stark nach innen und quetscht die Wasserstoff-Atome im Zentrum zusammen.
+                </p>
+                <p class="text-gray-300 text-sm">
+                    Jetzt kommt Physik-Grundwissen: <strong>Wärme ist nichts anderes als Bewegung!</strong> Je enger man Atome zusammenpresst, desto heftiger bewegen sie sich und stoßen permanent zusammen. Diese heftige Teilchenbewegung spüren wir als extreme Hitze – im Kern der Sonne sind das unvorstellbare <strong class="text-amber-400">15 Millionen °C</strong>!
+                </p>
+            </div>
+
+            <!-- Interaktive Veranschaulichung: Kompression = Hitze -->
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 flex flex-col items-center justify-center min-h-[180px] relative overflow-hidden gap-3">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.05)_0%,transparent_70%)]"></div>
+                
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                    <!-- Schwerkraft-Pfeile nach innen -->
+                    <div class="absolute inset-0 border border-dashed border-red-500/40 rounded-full animate-spin" style="animation-duration: 25s;"></div>
+                    <!-- Zentrum der Sonne -->
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-yellow-500 rounded-full flex flex-col items-center justify-center shadow-lg shadow-red-500/50 z-10 text-center p-1">
+                        <span class="text-[10px] font-bold text-white">KERN</span>
+                        <span class="text-[9px] text-yellow-200 font-mono">15 Mio. °C</span>
+                        <span class="text-[8px] text-white/85">Teilchen-Chaos</span>
+                    </div>
+                    <!-- Schwerkraft-Pfeile -->
+                    <div class="absolute top-0 text-red-500 text-xs font-bold">⬇</div>
+                    <div class="absolute bottom-0 text-red-500 text-xs font-bold">⬆</div>
+                    <div class="absolute left-0 text-red-500 text-xs font-bold">➔</div>
+                    <div class="absolute right-0 text-red-500 text-xs font-bold">⬅</div>
+                </div>
+                <span class="text-xs text-gray-400 text-center font-mono">Gravitation quetscht Atome zusammen ➔ Schnelle Bewegung = Hitze</span>
+            </div>
+
+            <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 text-xs text-amber-300">
+                <p class="flex gap-2">
+                    <span class="text-base">💡</span>
+                    <span><strong>Vergleich:</strong> Stell dir eine vollgestopfte U-Bahn vor. Wenn alle Leute immer enger zusammengedrückt werden, rempelt man sich ständig an und es wird super warm. Genau das passiert mit den Teilchen!</span>
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="goToStep(0)" class="flex-1 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold py-3 px-4 rounded-xl active:scale-[0.98] transition-transform text-sm">
+                    Zurück
+                </button>
+                <button onclick="goToStep(2)" class="flex-[2] bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-gray-950 font-bold py-3 px-4 rounded-xl shadow-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-sm">
+                    Was passiert mit den Atomen? <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Wasserstoff & Plasma (Elektronen hauen ab) -->
+        <div id="step-2" class="step-section hidden space-y-6">
+            <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Schritt 2 von 4</span>
+                    <span class="text-xs text-gray-500">Das Plasma-Chaos</span>
+                </div>
+                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div class="bg-amber-500 h-full w-2/4"></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white">Elektronen hauen ab!</h2>
+                <p class="text-gray-300 text-sm">
+                    Die Sonne besteht fast nur aus <strong class="text-amber-400">Wasserstoff</strong>. Ein normales Wasserstoff-Atom besteht aus einem schweren Kern (<strong>Proton</strong>) und einem leichten <strong>Elektron</strong>, das ihn umkreist.
+                </p>
+                <p class="text-gray-300 text-sm">
+                    Weil es durch die Schwerkraft-Pressung aber so extrem heiß ist, vibrieren und wackeln die Atome so brutal heftig, dass die Elektronen einfach <strong class="text-amber-400">weggerissen werden</strong>! Sie lösen sich ab und fliegen frei herum.
+                </p>
+            </div>
+
+            <!-- Visualisierung Wasserstoff vs. Plasma -->
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 flex flex-col items-center justify-center min-h-[180px] relative overflow-hidden gap-4">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.05)_0%,transparent_70%)]"></div>
+                
+                <div class="flex justify-around w-full items-center z-10">
+                    <!-- Normales Atom -->
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs text-gray-400 font-mono">Normales Atom</span>
+                        <div class="relative w-16 h-16 flex items-center justify-center border border-dashed border-gray-700 rounded-full">
+                            <!-- Proton Kern -->
+                            <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center border-2 border-red-300 text-white font-bold text-sm">+</div>
+                            <!-- Elektron auf Umlaufbahn -->
+                            <div class="absolute -top-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center border border-blue-300 text-white text-[9px] font-bold">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Trennungspfeil -->
+                    <div class="text-amber-500 text-xl font-bold">➔</div>
+
+                    <!-- Plasma Zustand -->
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs text-amber-400 font-mono">Heißes Plasma (Sonne)</span>
+                        <div class="relative w-20 h-16 flex items-center justify-center gap-3">
+                            <!-- Protonen und Elektronen fliegen getrennt rum -->
+                            <div class="w-8 h-8 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center border-2 border-orange-300 text-white font-bold text-sm shadow-md shadow-orange-500/30">+</div>
+                            <div class="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center border border-blue-300 text-white text-[9px] font-bold absolute top-2 right-1">-</div>
+                            <div class="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center border border-blue-300 text-white text-[9px] font-bold absolute bottom-2 left-1">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 text-xs text-amber-300">
+                <p class="flex gap-2">
+                    <span class="text-base">💡</span>
+                    <span>Diesen Zustand nennt man <strong>Plasma</strong>. Jetzt haben wir freie Bahn: Die störenden Elektronen sind weg und die nackten Protonen fliegen völlig ungeschützt durch die Gegend.</span>
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="goToStep(1)" class="flex-1 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold py-3 px-4 rounded-xl active:scale-[0.98] transition-transform text-sm">
+                    Zurück
+                </button>
+                <button onclick="goToStep(3)" class="flex-[2] bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-gray-950 font-bold py-3 px-4 rounded-xl shadow-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-sm">
+                    Fusions-Simulator <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Der Simulator (Kernfusion erleben) -->
+        <div id="step-3" class="step-section hidden space-y-6">
+            <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Schritt 3 von 4</span>
+                    <span class="text-xs text-gray-500">Das Zusammenstoßen</span>
+                </div>
+                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div class="bg-amber-500 h-full w-3/4"></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white">4 Protonen verschmelzen</h2>
+                <p class="text-gray-300 text-sm">
+                    Protonen stoßen sich eigentlich ab, weil alle positiv geladen sind ($+$). Doch im dichten, heißen Sonnenkern wackeln sie extrem wild umher. 
+                </p>
+                <p class="text-gray-300 text-sm">
+                    Wenn wir die Hitze auf das Maximum bringen, bewegen sie sich so unfassbar schnell, dass sie mit unbändiger Wucht kollidieren. Dabei verschmelzen <strong class="text-amber-400">4 Protonen zu 1 Helium-Kern</strong> (2 Protonen & 2 Neutronen).
+                </p>
+            </div>
+
+            <!-- Interaktiver Simulator -->
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 flex flex-col items-center justify-between min-h-[320px] relative overflow-hidden">
+                <div class="w-full flex justify-between items-center px-2">
+                    <span class="text-xs font-mono text-amber-500">ARENA: WASSERSTOFF-PLASMA</span>
+                    <button onclick="resetSimulator()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-400 px-2.5 py-1 rounded border border-gray-700 transition-colors">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+
+                <!-- Die Arena -->
+                <div class="relative w-full h-44 flex items-center justify-center border-y border-dashed border-gray-800 my-4 overflow-hidden">
+                    <!-- Fusions-Explosions-Effekt -->
+                    <div id="fusion-flash" class="absolute w-32 h-32 rounded-full bg-yellow-300 filter blur-xl opacity-0 scale-0 transition-all duration-300 z-30"></div>
+                    
+                    <!-- Energiewellen-Stoß (CSS-Animation) -->
+                    <div id="energy-wave" class="absolute w-24 h-24 rounded-full border-4 border-amber-400 opacity-0 hidden z-25"></div>
+
+                    <!-- Die 4 Protonen -->
+                    <!-- Proton Oben Links -->
+                    <div id="p1" class="absolute left-8 top-6 w-10 h-10 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center border border-orange-300 shadow shadow-orange-500/30 transition-all duration-500 ease-in-out shake-active z-20">
+                        <span class="text-white font-bold text-base">+</span>
+                    </div>
+
+                    <!-- Proton Unten Links -->
+                    <div id="p2" class="absolute left-10 bottom-6 w-10 h-10 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center border border-orange-300 shadow shadow-orange-500/30 transition-all duration-500 ease-in-out shake-active z-20">
+                        <span class="text-white font-bold text-base">+</span>
+                    </div>
+
+                    <!-- Proton Oben Rechts -->
+                    <div id="p3" class="absolute right-8 top-8 w-10 h-10 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center border border-orange-300 shadow shadow-orange-500/30 transition-all duration-500 ease-in-out shake-active z-20">
+                        <span class="text-white font-bold text-base">+</span>
+                    </div>
+
+                    <!-- Proton Unten Rechts -->
+                    <div id="p4" class="absolute right-12 bottom-8 w-10 h-10 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center border border-orange-300 shadow shadow-orange-500/30 transition-all duration-500 ease-in-out shake-active z-20">
+                        <span class="text-white font-bold text-base">+</span>
+                    </div>
+
+                    <!-- Der fertige Helium-Kern -->
+                    <div id="helium-nucleus" class="absolute hidden flex-wrap w-20 h-20 items-center justify-center gap-1 p-1 bg-yellow-500/10 rounded-full border border-yellow-500/20 transition-all duration-500 z-10">
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center border border-red-300 text-sm font-bold text-white shadow shadow-red-500/30">+</div>
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center border border-blue-300 text-sm font-bold text-white shadow shadow-blue-500/30">n</div>
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center border border-blue-300 text-sm font-bold text-white shadow shadow-blue-500/30">n</div>
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center border border-red-300 text-sm font-bold text-white shadow shadow-red-500/30">+</div>
+                    </div>
+                </div>
+
+                <!-- Interaktiver Button zum Auslösen -->
+                <div class="w-full">
+                    <button id="ignite-btn" onclick="startFusionProcess()" class="w-full bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 hover:from-red-600 hover:to-yellow-600 text-gray-950 font-black py-3 px-6 rounded-xl active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-sm shadow-lg shadow-orange-500/15">
+                        <i class="fa-solid fa-fire"></i> Hitze erhöhen & zünden!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamische Nachricht unter dem Simulator -->
+            <div id="simulator-feedback" class="bg-gray-900 border border-gray-800 p-4 rounded-xl text-sm text-center text-gray-300 min-h-[60px] flex items-center justify-center">
+                Die 4 Protonen wackeln leicht wegen der Grundwärme. Tippe auf den Button, um die Sonnenhitze voll aufzudrehen!
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="goToStep(2)" class="flex-1 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold py-3 px-4 rounded-xl active:scale-[0.98] transition-transform text-sm">
+                    Zurück
+                </button>
+                <button id="next-to-step-4" onclick="goToStep(4)" disabled class="flex-[2] bg-gray-800 text-gray-500 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed transition-all text-sm">
+                    <span>Ergebnis ansehen</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Das Ergebnis (Warum leuchtet es?) -->
+        <div id="step-4" class="step-section hidden space-y-6">
+            <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Schritt 4 von 4</span>
+                    <span class="text-xs text-gray-500">Die Energie</span>
+                </div>
+                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div class="bg-amber-500 h-full w-full"></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white">Aus Masse wird pure Energie</h2>
+                <p class="text-gray-300 text-sm">
+                    Wenn die 4 Protonen miteinander verschmelzen, passiert das eigentliche Wunder: Der fertige Helium-Atomkern wiegt ein winziges bisschen <strong class="text-amber-400">weniger</strong> als die vier einzelnen Protonen davor!
+                </p>
+                <p class="text-gray-100 font-semibold bg-gray-900 border-l-4 border-amber-500 py-2 px-3 rounded-r-lg text-sm">
+                    Dieser winzige Gewichtsunterschied ("Massendefekt") verschwindet nicht einfach. Da die Lichtgeschwindigkeit im Quadrat ($c^2$) eine absolut gigantische Zahl ist, wird selbst aus winzigster Masse unvorstellbar viel Energie!
+                </p>
+            </div>
+
+            <!-- Formel-Visualisierung -->
+            <div class="bg-gradient-to-r from-orange-600 to-amber-500 rounded-2xl p-6 text-gray-950 text-center shadow-lg shadow-orange-500/10">
+                <div class="text-3xl font-black tracking-widest font-mono mb-1">E = m · c²</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-90">
+                    Energie = Verlorene Masse x Lichtgeschwindigkeit²
+                </div>
+            </div>
+
+            <!-- NEU: Anschauliche Vergleiche für E=mc² -->
+            <div class="space-y-3">
+                <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-calculator"></i> Wie heftig ist diese Rechnung wirklich?</h3>
+                
+                <!-- Der Büroklammer-Vergleich -->
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-xs text-gray-300 flex gap-3 items-start">
+                    <span class="text-xl">📎</span>
+                    <div>
+                        <p class="font-bold text-white text-sm mb-1">Der Büroklammer-Effekt</p>
+                        Würde man die Masse von nur <strong class="text-amber-400">1 einzigen Gramm</strong> (z. B. eine Büroklammer) komplett in Energie umwandeln, könnte man damit ein Einfamilienhaus über <strong class="text-amber-400">300 Jahre lang</strong> komplett mit Strom versorgen!
+                    </div>
+                </div>
+
+                <!-- Der Sonnen-Vergleich pro Stunde -->
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-xs text-gray-300 flex gap-3 items-start">
+                    <span class="text-xl">⌛</span>
+                    <div>
+                        <p class="font-bold text-white text-sm mb-1">Was die Sonne jede Stunde "vernichtet"</p>
+                        Jede Sekunde verliert die Sonne 4 Millionen Tonnen Masse. Das bedeutet: <strong class="text-amber-400">Jede Stunde werden 14,4 Millionen Tonnen</strong> Masse komplett in Licht umgewandelt. Das entspricht dem Gewicht von fast <strong class="text-amber-400">2.500 Cheops-Pyramiden</strong> – jede Stunde, einfach aufgelöst in pure Helligkeit!
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="goToStep(3)" class="flex-1 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold py-3 px-4 rounded-xl active:scale-[0.98] transition-transform text-sm">
+                    Zum Simulator
+                </button>
+                <button onclick="goToStep(5)" class="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-gray-950 font-bold py-3 px-4 rounded-xl shadow-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-1 text-sm">
+                    Spickzettel <i class="fa-solid fa-check"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 5: Zusammenfassung für die Klasse -->
+        <div id="step-5" class="step-section hidden space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-4xl">📝</span>
+                <h2 class="text-2xl font-black text-white">Dein schneller Spickzettel</h2>
+                <p class="text-gray-400 text-sm">
+                    Das kannst du dir für die Schule merken:
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Punkt 1 -->
+                <div class="bg-gray-900 border border-gray-800 p-4 rounded-2xl flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 font-bold">1</div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white">Schwerkraft erzeugt Hitze</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Die riesige Masse der Sonne presst das Gas im Inneren extrem zusammen. Bewegung ist Wärme ➔ Dadurch entstehen brutale 15 Mio. °C im Kern.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Punkt 2 -->
+                <div class="bg-gray-900 border border-gray-800 p-4 rounded-2xl flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 font-bold">2</div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white">Elektronen fliegen weg (Plasma)</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Durch die brutale Hitze wackeln die Atome so heftig, dass die Elektronen weggeschleudert werden. Übrig bleiben nackte, freie Protonen im Plasma-Zustand.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Punkt 3 -->
+                <div class="bg-gray-900 border border-gray-800 p-4 rounded-2xl flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 font-bold">3</div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white">4 Protonen fusionieren</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Die enorme Hitze-Geschwindigkeit lässt 4 Protonen so fest aufeinanderknallen, dass sie die elektrische Abstoßung überwinden und zu 1 Helium-Kern verschmelzen.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Punkt 4 -->
+                <div class="bg-gray-900 border border-gray-800 p-4 rounded-2xl flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 font-bold">4</div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white">Masse wird Energie</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Der Heliumkern wiegt weniger als die 4 Protonen vorher. Dieser Massenverlust (14,4 Mio. Tonnen pro Stunde!) wird als pures Licht ins All gestrahlt.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-500/10 border border-amber-500/20 p-4 text-center rounded-xl space-y-1 text-xs">
+                <p class="text-amber-400 font-mono">KRASSE ZAHL FÜRS REFERAT:</p>
+                <p class="text-gray-200 font-semibold leading-relaxed">
+                    "Nur 1 Gramm Masse erzeugt durch die Formel $E = mc^2$ so viel Energie wie die Verbrennung von 3.000 Litern Heizöl!"
+                </p>
+            </div>
+
+            <button onclick="goToStep(0)" class="w-full bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold py-4 rounded-xl active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i> Nochmal von vorn starten
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-900 bg-gray-950/80 px-4 py-4 text-center">
+        <p class="text-xs text-gray-600">
+            Erstellt für das Physikprojekt der Sonne. Viel Erfolg beim Referat! 🚀
+        </p>
+    </footer>
+
+    <!-- Logik für die App -->
+    <script>
+        function goToStep(stepNumber) {
+            // Alle Schritte verstecken
+            document.querySelectorAll('.step-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Gewünschten Schritt anzeigen
+            document.getElementById(`step-${stepNumber}`).classList.remove('hidden');
+
+            // Wenn wir zu Schritt 3 (Simulator) gehen, zurücksetzen
+            if (stepNumber === 3) {
+                resetSimulator();
+            }
+
+            // Scrollen ganz nach oben, falls nötig
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Simulator-Elemente
+        const p1 = document.getElementById('p1');
+        const p2 = document.getElementById('p2');
+        const p3 = document.getElementById('p3');
+        const p4 = document.getElementById('p4');
+        const flash = document.getElementById('fusion-flash');
+        const energyWave = document.getElementById('energy-wave');
+        const helium = document.getElementById('helium-nucleus');
+        const feedback = document.getElementById('simulator-feedback');
+        const igniteBtn = document.getElementById('ignite-btn');
+        const nextBtn = document.getElementById('next-to-step-4');
+
+        // Funktion zum Starten der automatischen Fusion
+        function startFusionProcess() {
+            // Button während der Animation sperren
+            igniteBtn.disabled = true;
+            igniteBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Temperatur steigt...`;
+            igniteBtn.className = "w-full bg-gray-800 text-gray-600 font-bold py-3 px-6 rounded-xl cursor-not-allowed text-sm";
+
+            // Schritt 1: Extreme Hitze aktivieren (Teilchen schütteln sich super schnell)
+            feedback.innerHTML = `<span class="text-red-500 font-bold">Temperatur steigt auf 15 Millionen °C!</span> Die Protonen vibrieren extrem wild vor Energie...`;
+            
+            const protons = [p1, p2, p3, p4];
+            protons.forEach(p => {
+                p.classList.remove('shake-active');
+                p.classList.add('shake-hot');
+            });
+
+            // Schritt 2: Nach 1,5 Sekunden rasen die Protonen in die Mitte
+            setTimeout(() => {
+                feedback.innerHTML = `<span class="text-orange-500 font-black">HIGH-SPEED CRASH!</span> Die Schwerkraft-Hitze schleudert sie zusammen!`;
+                
+                // Wir zwingen alle 4 Protonen ins Zentrum (50%, 50%)
+                protons.forEach(p => {
+                    p.classList.remove('shake-hot');
+                    p.style.left = 'calc(50% - 20px)';
+                    p.style.top = 'calc(50% - 20px)';
+                    p.style.right = 'auto';
+                    p.style.bottom = 'auto';
+                });
+
+                // Schritt 3: Nach 500ms Aufprallzeit erfolgt der Fusionsblitz & Verwandlung
+                setTimeout(() => {
+                    // Protonen unsichtbar machen
+                    protons.forEach(p => p.classList.add('hidden'));
+
+                    // Helium-Kern einblenden
+                    helium.classList.remove('hidden');
+                    helium.classList.add('flex');
+
+                    // Fusionsblitz animieren
+                    flash.style.opacity = '1';
+                    flash.style.transform = 'scale(2.5)';
+
+                    // Energiewelle losschicken
+                    energyWave.classList.remove('hidden');
+                    energyWave.classList.add('blast-effect');
+
+                    feedback.innerHTML = `<span class="text-green-400 font-black">🔥 BÄM! FUSION ERFOLGREICH!</span> Aus 4 Protonen wurde 1 stabiler Helium-Kern! Gewaltige Strahlung schießt ins All!`;
+
+                    // Blitz langsam ausblenden
+                    setTimeout(() => {
+                        flash.style.opacity = '0';
+                        flash.style.transform = 'scale(0)';
+                    }, 400);
+
+                    // "Weiter"-Button aktivieren
+                    nextBtn.disabled = false;
+                    nextBtn.className = "flex-[2] bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-gray-950 font-bold py-3 px-4 rounded-xl shadow-lg shadow-orange-500/20 active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-sm";
+                    
+                    igniteBtn.innerHTML = `<i class="fa-solid fa-check"></i> Fusion abgeschlossen!`;
+                }, 550);
+
+            }, 1500);
+        }
+
+        // Simulator komplett zurücksetzen
+        function resetSimulator() {
+            // Button zurücksetzen
+            igniteBtn.disabled = false;
+            igniteBtn.innerHTML = `<i class="fa-solid fa-fire"></i> Hitze erhöhen & zünden!`;
+            igniteBtn.className = "w-full bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 hover:from-red-600 hover:to-yellow-600 text-gray-950 font-black py-3 px-6 rounded-xl active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-sm shadow-lg shadow-orange-500/15";
+
+            // Next Button sperren
+            nextBtn.disabled = true;
+            nextBtn.className = "flex-[2] bg-gray-800 text-gray-500 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed transition-all text-sm";
+
+            // Blitz & Welle zurücksetzen
+            flash.style.opacity = '0';
+            flash.style.transform = 'scale(0)';
+            energyWave.classList.add('hidden');
+            energyWave.classList.remove('blast-effect');
+
+            // Helium-Kern verstecken
+            helium.classList.add('hidden');
+            helium.classList.remove('flex');
+
+            // Protonen-Ausgangspositionen wiederherstellen
+            p1.style.left = '32px';
+            p1.style.top = '24px';
+            p1.style.right = 'auto';
+            p1.style.bottom = 'auto';
+
+            p2.style.left = '40px';
+            p2.style.top = 'auto';
+            p2.style.bottom = '24px';
+            p2.style.right = 'auto';
+
+            p3.style.left = 'auto';
+            p3.style.right = '32px';
+            p3.style.top = '32px';
+            p3.style.bottom = 'auto';
+
+            p4.style.left = 'auto';
+            p4.style.right = '48px';
+            p4.style.top = 'auto';
+            p4.style.bottom = '32px';
+
+            const protons = [p1, p2, p3, p4];
+            protons.forEach(p => {
+                p.classList.remove('hidden');
+                p.classList.remove('shake-hot');
+                p.classList.add('shake-active');
+            });
+
+            feedback.innerHTML = "Die 4 Protonen wackeln leicht wegen der Grundwärme. Tippe auf den Button, um die Sonnenhitze voll aufzudrehen!";
+        }
+    </script>
+</body>
+</html>
+
+```
